@@ -1,0 +1,22 @@
+# Python environment
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Testing
+.pytest_cache/
+.coverage
+
+# IDEs
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/config.toml
+
+# OS files
+.DS_Store
+Thumbs.db

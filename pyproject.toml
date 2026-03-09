@@ -1,0 +1,15 @@
+[project]
+name = "gws-ai-agent"
+version = "0.1.0"
+description = "A ReAct Agent for Google Workspace automation using Ollama and LangChain"
+authors = [{name = "Your Name", email = "your@email.com"}]
+dependencies = [
+    "streamlit>=1.30.0",
+    "langchain>=0.1.0",
+    "langchain-ollama>=0.0.1",
+    "nbformat>=5.9.0",
+    "langchainhub>=0.1.14"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

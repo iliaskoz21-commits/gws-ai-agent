@@ -1,0 +1,28 @@
+# Use Python 3.11 as base
+FROM python:3.11-slim
+
+# Install system dependencies and curl
+RUN apt-get update && apt-get install -y \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install GWS CLI (Example download - adjust based on your OS version)
+RUN curl -L https://github.com/cloud-cli/gws/releases/latest/download/gws-linux-amd64 -o /usr/local/bin/gws \
+    && chmod +x /usr/local/bin/gws
+
+# Set work directory
+WORKDIR /app
+
+# Copy dependency files
+COPY pyproject.toml .
+RUN pip install --no-cache-dir .
+
+# Copy the rest of the application
+COPY . .
+
+# Expose Streamlit port
+EXPOSE 8501
+
+# Command to run the app
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
